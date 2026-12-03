@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#285d48">
+  <title>The Verdant Vault | P3 Treasure Hunt</title>
+  <link rel="stylesheet" href="/browser/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#game">Skip to game</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="The Verdant Vault home">
+      <span class="brand-mark" data-icon="compass" aria-hidden="true"></span>
+      <span>The Verdant Vault<small>A LITTLE ADVENTURE. A CLEVER ESCAPE.</small></span>
+    </a>
+    <span class="chapter"><span class="live-dot"></span> P3 / THE GUIDED EXPEDITION</span>
+  </header>
+  <main id="game">
+    <div class="expedition-heading">
+      <div>
+        <p class="eyebrow">FIELD JOURNAL / EXPEDITION 003</p>
+        <h1>A little guidance.<br>A great discovery.</h1>
+        <p class="intro">Find the treasure. Reach the gate. Make every move count.</p>
+      </div>
+      <span class="difficulty"><span data-icon="leaf" aria-hidden="true"></span> Small map, thoughtful moves</span>
+    </div>
+    <div class="game-layout">
+      <section class="map-region" aria-labelledby="map-title">
+        <div class="section-heading">
+          <h2 id="map-title"><span data-icon="map" aria-hidden="true"></span> The forgotten garden</h2>
+          <span class="eyebrow">3 &times; 3 / NORTH IS UP</span>
+        </div>
+        <div class="board-stage" data-phase="playing">
+          <span class="map-coordinate coordinate-top" aria-hidden="true">01 &nbsp; &nbsp; &nbsp; &nbsp; 02 &nbsp; &nbsp; &nbsp; &nbsp; 03</span>
+          <table id="board" aria-label="Garden map. P: player, T: treasure, wall: blocked, E: exit."></table>
+          <div class="board-banner"><span data-icon="compass" aria-hidden="true"></span><span id="map-caption">Your adventure starts here</span></div>
+        </div>
+        <div class="map-legend" aria-label="Map legend">
+          <span><i class="legend-player"></i>Explorer</span>
+          <span><i class="legend-treasure"></i>Treasure</span>
+          <span><i class="legend-exit"></i>Exit gate</span>
+          <span><i class="legend-wall"></i>Stone wall</span>
+        </div>
+        <div class="field-tip"><span data-icon="leaf" aria-hidden="true"></span><p>A good explorer knows when to ask for a little direction.<br><strong>Hints guide you. You make the moves.</strong></p></div>
+      </section>
+      <aside class="expedition-panel" aria-label="Expedition controls">
+        <div class="quest-heading">
+          <p class="eyebrow">YOUR EXPEDITION</p>
+          <h2 id="objective">First, find the treasure.</h2>
+          <p id="status" role="status">Preparing the garden...</p>
+        </div>
+        <section class="scoreboard" aria-label="Expedition progress">
+          <div class="metric-heading"><span><span data-icon="footprints" aria-hidden="true"></span> Moves remaining</span><span><strong id="moves-count">6</strong><span class="metric-total"> / 6</span></span></div>
+          <div id="move-pips" aria-hidden="true"></div>
+          <div class="small-metrics">
+            <div><span class="metric-label">Treasure collected</span><strong><span id="treasure-count">0</span><small> / 1</small></strong></div>
+            <div><span class="metric-label">Expedition score</span><strong id="score-count">0</strong></div>
+          </div>
+        </section>
+        <section class="movement" aria-labelledby="movement-title">
+          <div class="section-heading"><h3 id="movement-title">Choose your next step</h3><span class="key-tip">ARROW KEYS</span></div>
+          <div class="moves">
+            <button data-move="north" aria-label="Move north" title="Move north"><span data-icon="north" aria-hidden="true"></span><span class="sr-only">North</span></button>
+            <button data-move="east" aria-label="Move east" title="Move east"><span data-icon="east" aria-hidden="true"></span><span class="sr-only">East</span></button>
+            <span class="dpad-center" data-icon="compass" aria-hidden="true"></span>
+            <button data-move="south" aria-label="Move south" title="Move south"><span data-icon="south" aria-hidden="true"></span><span class="sr-only">South</span></button>
+            <button data-move="west" aria-label="Move west" title="Move west"><span data-icon="west" aria-hidden="true"></span><span class="sr-only">West</span></button>
+          </div>
+          <p id="message" aria-live="polite"></p>
+        </section>
+        <div class="lifecycle">
+          <!-- LAB-CONTROLS -->
+          <button id="hint" class="primary-button"><span data-icon="sparkles" aria-hidden="true"></span><span id="hint-label">Ask for a hint</span></button>
+          <button id="reset" title="Start a new expedition" aria-label="Reset game"><span data-icon="reset" aria-hidden="true"></span></button>
+        </div>
+        <ol class="quest-steps" aria-label="Objectives">
+          <li id="treasure-step"><span class="step-number">01</span> Collect the treasure <span class="step-status">TO FIND</span></li>
+          <li id="exit-step"><span class="step-number">02</span> Reach the exit gate <span class="step-status">LOCKED</span></li>
+        </ol>
+      </aside>
+    </div>
+    <section class="guide-panel" aria-labelledby="guide-title">
+      <div class="guide-heading"><span class="guide-mark" data-icon="sparkles" aria-hidden="true"></span><div><p class="eyebrow">A LITTLE HELP ALONG THE WAY</p><h2 id="guide-title">Your trail guide</h2></div><span class="guide-badge">ADVICE, NOT AUTOPILOT</span></div>
+      <p id="guide-intro">Not sure where to go? Ask for a hint to see your legal moves and a suggested next step. Your move budget stays untouched.</p>
+      <p id="advice" aria-live="polite"></p>
+      <div id="allowed-moves" aria-live="polite" aria-label="Allowed moves"></div>
+    </section>
+    <details class="field-notes"><summary>Under the canopy <span>Rules &amp; complete state</span></summary>
+      <div class="notes-content"><p>Collect treasure t1, then reach the exit within six moves. Walls and map edges block movement without using a move. Hints never move your explorer. This demo uses deterministic local responses, not a live AI provider.</p><h3>Complete state</h3><pre id="state"></pre></div>
+    </details>
+    <noscript><p class="boot-error">JavaScript is required to play this game. Enable it and reload the page.</p></noscript>
+  </main>
+  <footer><span>THE VERDANT VAULT / P3</span><span>Stay curious. Tread thoughtfully.</span></footer>
+  <script type="module" src="/browser/app.mjs"></script>
+</body>
+</html>
