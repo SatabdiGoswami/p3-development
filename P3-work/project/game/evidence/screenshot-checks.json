@@ -1,0 +1,153 @@
+{
+  "capturedAt": "2026-12-07T03:56:30.467Z",
+  "browser": "Chromium 149.0.7827.55",
+  "environment": "Local deterministic stubs; no live provider or cloud deployment",
+  "checks": [
+    {
+      "screenshot": "01-desktop-start.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "check": "Initial board",
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "movesRemaining": 6,
+        "score": 0,
+        "collected": [],
+        "status": "playing"
+      }
+    },
+    {
+      "screenshot": "02-desktop-hint.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "check": "Hint preserves complete state; legal east/south shown",
+      "advice": "Suggested: east - Explore the open eastern square. (source: model, request ID: hint-04c5e3e8)",
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "movesRemaining": 6,
+        "score": 0,
+        "collected": [],
+        "status": "playing"
+      }
+    },
+    {
+      "screenshot": "03-mobile-hint.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "check": "Mobile hint layout has no horizontal overflow",
+      "advice": "Suggested: east - Explore the open eastern square. (source: model, request ID: hint-52f0ade1)"
+    },
+    {
+      "screenshot": "04-completed-game.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "check": "Winning route; disabled moves; terminal hint preserves state",
+      "advice": "No permitted action. (source: fallback, request ID: hint-6e9f5587)",
+      "state": {
+        "position": {
+          "x": 2,
+          "y": 2
+        },
+        "movesRemaining": 2,
+        "score": 10,
+        "collected": [
+          "t1"
+        ],
+        "status": "won"
+      }
+    },
+    {
+      "screenshot": "05-validation-fallback.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "check": "Illegal stub advice rejected; deterministic east fallback; state unchanged",
+      "advice": "Suggested: east - A permitted next move. (source: fallback, request ID: hint-8da3f78f)",
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "movesRemaining": 6,
+        "score": 0,
+        "collected": [],
+        "status": "playing"
+      },
+      "playableAfterFailure": true
+    },
+    {
+      "screenshot": "06-timeout-fallback.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "check": "Server-side stub timeout; deterministic east fallback; state unchanged",
+      "advice": "Suggested: east - A permitted next move. (source: fallback, request ID: hint-0a6025f4)",
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "movesRemaining": 6,
+        "score": 0,
+        "collected": [],
+        "status": "playing"
+      },
+      "playableAfterFailure": true
+    },
+    {
+      "screenshot": "07-advice-unavailable.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "check": "Browser request aborted to simulate unavailable API; state unchanged; hint re-enabled",
+      "simulation": "Playwright route.abort, not a stopped server",
+      "advice": "Advice unavailable; keep playing.",
+      "playableAfterFailure": true
+    },
+    {
+      "screenshot": "08-loading-hint.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "check": "Pending hint disables repeat requests; legal moves visible",
+      "simulation": "Real success response held by Playwright until reset"
+    },
+    {
+      "screenshot": "09-stale-hint-discarded.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "check": "Reset during pending hint discards outdated advice; no old legal-moves list",
+      "advice": "State changed while waiting; request fresh advice.",
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "movesRemaining": 6,
+        "score": 0,
+        "collected": [],
+        "status": "playing"
+      }
+    }
+  ]
+}

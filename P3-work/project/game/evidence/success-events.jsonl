@@ -1,0 +1,6 @@
+{"requestId":"hint-6787816c","latencyMs":0.5750999999945634,"outcome":"model-success","fallback":false}
+{"requestId":"hint-1082410a","latencyMs":0.09909999999217689,"outcome":"no-action","fallback":true}
+{"requestId":"hint-04c5e3e8","latencyMs":0.1230999999679625,"outcome":"model-success","fallback":false}
+{"requestId":"hint-52f0ade1","latencyMs":0.14089999999850988,"outcome":"model-success","fallback":false}
+{"requestId":"hint-6e9f5587","latencyMs":0.09690000000409782,"outcome":"no-action","fallback":true}
+{"requestId":"hint-dce68219","latencyMs":0.10769999999320135,"outcome":"model-success","fallback":false}

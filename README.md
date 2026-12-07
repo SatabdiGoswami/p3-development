@@ -9,6 +9,18 @@ key, cloud account, or external service is required. A response labelled
 `source: model` means the local adapter accepted the stub response, not that a
 real AI model was contacted.
 
+## Screenshots
+
+The current desktop interface, with a permitted hint and unchanged move budget:
+
+![P3 desktop game with contextual hints](P3-work/project/game/evidence/screenshots/02-desktop-hint.png)
+
+See the [screenshot gallery](P3-work/project/game/evidence/screenshots/README.md)
+for the initial board, mobile layout, completed game, validation and timeout
+fallback, unavailable advice, loading, and stale-response handling.
+Captured on **2026-12-07** from the running local game, not design mockups.
+The gallery includes browser-check results and matching local request events.
+
 ## Features
 
 - Explore a 3 x 3 board, collect the treasure, and reach the exit within six moves.

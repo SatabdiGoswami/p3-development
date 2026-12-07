@@ -1,5 +1,22 @@
 # P3 Assistance Record
 
+## Screenshot and evidence update - 2026-12-07
+
+- Request: attach UI screenshots and supporting evidence to the P3 repository.
+- Tool: AI assistant using Copilot SDK in VS Code.
+- Work: captured nine real UI states with Playwright/Chromium, saved browser
+  assertion results and local request events, and linked the gallery from the
+  repository README. No application source was changed.
+- Checks: 41 automated tests and 13 fixture checks passed. Browser assertions
+  covered unchanged hint state, legal moves, winning, failure playability,
+  mobile overflow, loading, and reset during a pending request.
+- Capture correction: initial integrated-browser images had incorrect sizing
+  and repeated content. They were replaced with headless Chromium captures;
+  the replacement desktop and mobile images were visually inspected.
+- Limits: browser interaction and evidence preparation were AI-assisted, not
+  independent human sign-off. Network unavailability and delayed delivery were
+  explicitly simulated. No live AI provider or hosted monitoring was used.
+
 **AI Assistant Used**: Copilot (Claude-based, VS Code Synced Data)
 
 ---

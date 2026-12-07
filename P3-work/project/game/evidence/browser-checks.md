@@ -1,5 +1,43 @@
 # P3 Real-Browser Checks (Actual Testing Results)
 
+## Screenshot evidence - 2026-12-07
+
+See the [nine-image gallery](screenshots/README.md) and
+[machine-readable capture checks](screenshot-checks.json).
+These are fresh Playwright-driven Chromium checks against the repository's
+running game, with desktop (1440 x 1000) and mobile (390 x 844) viewports.
+Full-page captures can be taller than the viewport.
+
+- Initial state renders nine cells; a success hint preserves the complete state
+  and lists east/south as legal moves.
+- The mobile hint layout has no horizontal overflow; desktop and mobile
+  screenshots were visually inspected.
+- East, east, south, south wins with score 10 and two moves remaining. All four
+  move buttons disable; asking for a terminal hint returns no permitted action
+  without changing state.
+- Real `validation` and `timeout` host modes return deterministic east fallback,
+  preserve state, and allow a subsequent east move with five moves remaining.
+  Request IDs in the screenshots match the saved event records:
+  `hint-8da3f78f` is `validation-failure` in
+  [validation events](validation-events.jsonl); `hint-0a6025f4` is `timeout` in
+  [timeout events](timeout-events.jsonl).
+- Aborting the browser's API request simulates an unavailable service: the
+  explicit unavailable message appears, state stays unchanged, the hint button
+  re-enables, and the next east move succeeds. This is a network simulation,
+  not a claim that the host was stopped during the check.
+- Holding a real success response demonstrates loading and a disabled hint
+  button. Resetting before releasing it discards outdated advice, clears the
+  old legal-moves list, and preserves the fresh initial state.
+
+Automated validation: `npm run test:all` passed 41 tests (including TypeScript
+compilation); `npm run fixtures` passed 13 fixture checks. These results are
+separate from the browser assertions above. No application code changed.
+
+Temporary hosts used ports 4320 (success), 4321 (validation), and 4322 (timeout)
+and were stopped after capture. All responses are local deterministic stubs;
+the event files are local diagnostics, not Grafana or live-model evidence.
+The saved logs also include earlier capture setup requests.
+
 ## Frontend refresh - 2026-12-02
 
 The browser now follows P2's green-and-cream expedition design, with original
